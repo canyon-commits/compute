@@ -1,8 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/compute",
+      "source": "/about",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/compute",
+      "destination": "/about",
+      "permanent": true
     }
   ]
 }

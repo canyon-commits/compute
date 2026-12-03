@@ -498,7 +498,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
       <div>
         <p class="m-text-5 opening__lead">Canyon arranges dedicated GPU capacity at fixed rates, between institutional buyers and sellers.</p>
         <div class="opening__actions">
-          <a class="m-btn" href="/compute" data-route="compute"><span class="m-btn__label">Learn More</span></a>
+          <a class="m-btn" href="/about" data-route="compute"><span class="m-btn__label">Learn More</span></a>
         </div>
       </div>
     </div>
@@ -587,13 +587,13 @@ header::after{left:var(--space-1);right:var(--space-1)}
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 var views = { home: 'opening', compute: 'compute' };
 var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'Compute | Canyon Compute' };
-var paths = { home: '/', compute: '/compute' };
+var paths = { home: '/', compute: '/about' };
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
 var menuTimer = null;
 var current = null;
 function toggleMenu(){var open=mmenu.classList.toggle('open');burger.classList.toggle('x',open);burger.setAttribute('aria-expanded',open?'true':'false');if(open){clearTimeout(menuTimer);document.body.classList.add('menu-open');document.body.style.overflow='hidden';mmenu.setAttribute('aria-hidden','false');}else{closeMenu();}}
 function closeMenu(){mmenu.classList.remove('open');burger.classList.remove('x');burger.setAttribute('aria-expanded','false');mmenu.setAttribute('aria-hidden','true');clearTimeout(menuTimer);menuTimer=setTimeout(function(){document.body.classList.remove('menu-open');document.body.style.overflow='';},560);}
-function routeFromLocation(){var seg=(location.pathname||'/').split('/').filter(Boolean).pop()||'';if(seg==='index.html'||seg==='preview-ashlar.html')seg='';if(views[seg])return seg;var h=(location.hash||'').replace(/^#\/?/,'');if(h==='opening')h='home';if(views[h])return h;return 'home';}
+function routeFromLocation(){var seg=(location.pathname||'/').split('/').filter(Boolean).pop()||'';if(seg==='index.html'||seg==='preview-ashlar.html')seg='';if(views[seg])return seg;if(seg==='about')return 'compute';var h=(location.hash||'').replace(/^#\/?/,'');if(h==='opening')h='home';if(views[h])return h;return 'home';}
 function show(n){
   if(!views[n])n='home';
   closeMenu();
