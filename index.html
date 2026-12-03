@@ -470,6 +470,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 @media(min-width:768px){#footer .footer__solo a{font-size:18px}}
 #footer .footer__solo a:hover{color:#fff}
 </style>
+<style data-canyon="menu-mirror">.index__list li.cg-group-end a{border-bottom:0}.index__list li.cg-solo{margin-top:40px}</style>
 </head>
 <body>
 <!-- header and menu -->
@@ -482,7 +483,9 @@ header::after{left:var(--space-1);right:var(--space-1)}
 <div class="index" id="cgmenu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="index__top"></div>
   <ol class="index__list">
-    <li><a href="https://www.canyongm.com"><span class="m-text-3">Canyon Global</span></a></li>
+    <li><a href="/about" data-route="compute"><span class="m-text-3">About</span></a></li>
+    <li class="cg-group-end"><a href="/contact" data-route="contact"><span class="m-text-3">Contact</span></a></li>
+    <li class="cg-solo"><a href="https://www.canyongm.com"><span class="m-text-3">Canyon Global</span></a></li>
   </ol>
 </div>
 
@@ -552,6 +555,18 @@ header::after{left:var(--space-1);right:var(--space-1)}
   </div>
 </section>
 
+
+<section id="contact" data-view="contact" data-cg-section="contact" aria-labelledby="contact-title">
+  <p class="page-eye">Contact</p>
+  <h2 id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Get in</span> <span class="contact__line contact__line--b">touch</span></h2>
+  <div class="contact-blocks l-grid">
+    <div class="cblock">
+      <h3 class="m-text-7">Compute Desk</h3>
+      <p class="m-text cblock__sub">For Compute Desk inquiries.</p>
+      <p class="m-text"><a href="mailto:desk@canyongm.com">desk@canyongm.com</a></p>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- footer: his wordmark, tagline, Firm, Locations, © line, Disclaimer / Privacy policy -->
@@ -563,8 +578,8 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <div class="footer__col">
       <p class="fcol-h">Firm</p>
       <ul>
-        <li><a href="https://www.canyongm.com/about">About</a></li>
-                <li><a href="https://www.canyongm.com/contact">Contact</a></li>
+        <li><a href="/about" data-route="compute">About</a></li>
+                <li><a href="/contact" data-route="contact">Contact</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -576,16 +591,16 @@ header::after{left:var(--space-1);right:var(--space-1)}
       </ul>
     </div>
   </div>
-  <div class="footer__solo"><a href="https://compute.canyongm.com">Compute</a></div>
+  <div class="footer__solo"><a href="https://www.canyongm.com">Canyon Global</a></div>
   <div class="footer__legal"><p>© 2026 Canyon Global. All rights reserved.</p><ul class="flegal-links"><li><a href="https://www.canyongm.com/disclaimer">Disclaimer</a></li><li><a href="https://www.canyongm.com/privacy">Privacy policy</a></li></ul></div>
 </footer>
 
 <script data-canyon="router">
 /* Pages router: clean-URL routing ported from canyongm.com (pathname first, pushState, popstate; hash kept as legacy fallback) + his header/menu behaviour */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-var views = { home: 'opening', compute: 'compute' };
-var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'Compute | Canyon Compute' };
-var paths = { home: '/', compute: '/about' };
+var views = { home: 'opening', compute: 'compute', contact: 'contact' };
+var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'Compute | Canyon Compute', contact: 'Contact | Canyon Compute' };
+var paths = { home: '/', compute: '/about', contact: '/contact' };
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
 var menuTimer = null;
 var current = null;
