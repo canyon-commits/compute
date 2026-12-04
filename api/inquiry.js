@@ -5,6 +5,13 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const { side, note, email, botcheck } = req.body || {};
   if (botcheck) return res.status(200).json({ ok: true });
+  const token = String((req.body || {}).token || '');
+  if (!token) return res.status(403).json({ error: 'Verification required' });
+  try {
+    const vr = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret: process.env.TURNSTILE_SECRET_KEY, response: token, remoteip: String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || undefined }) });
+    const vj = await vr.json();
+    if (!vj.success) return res.status(403).json({ error: 'Verification failed' });
+  } catch (e) { return res.status(502).json({ error: 'Verification unavailable' }); }
   const s = side === 'Sell' ? 'Sell' : side === 'Colocate' ? 'Colocate' : 'Buy';
   const em = String(email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return res.status(400).json({ error: 'Valid email required' }); const domain = em.slice(em.lastIndexOf('@') + 1).toLowerCase(); const freeDomains = ['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.net','mail.com','email.com','yandex.com','yandex.ru','zoho.com','zohomail.com','fastmail.com','tutanota.com','tuta.com','hushmail.com','mail.ru','bk.ru','inbox.ru','list.ru','qq.com','163.com','126.com','sina.com','rediffmail.com','web.de','naver.com','daum.net','hanmail.net','seznam.cz','wp.pl','o2.pl','interia.pl','rambler.ru','ya.ru','ukr.net']; if (freeDomains.includes(domain)) return res.status(400).json({ error: 'Company email required' });
