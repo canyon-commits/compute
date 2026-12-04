@@ -610,7 +610,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 /* Pages router: clean-URL routing ported from canyongm.com (pathname first, pushState, popstate; hash kept as legacy fallback) + his header/menu behaviour */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 var views = { home: 'opening', compute: 'compute', contact: 'contact' };
-var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'Compute | Canyon Compute', contact: 'Contact | Canyon Compute' };
+var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'About | Canyon Compute', contact: 'Contact | Canyon Compute' };
 var paths = { home: '/', compute: '/about', contact: '/contact' };
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
 var menuTimer = null;
