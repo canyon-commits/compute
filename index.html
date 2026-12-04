@@ -525,6 +525,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <div class="desk-tabs">
       <button type="button" class="desk-tab active" data-side="Buy">Buy</button>
       <button type="button" class="desk-tab" data-side="Sell">Sell</button>
+      <button type="button" class="desk-tab" data-side="Colocate">Colocate</button>
     </div>
     <input class="desk-input" id="deskNote" type="text" placeholder="e.g. 512 H100s for 12 months" autocomplete="off" aria-label="Request details">
     <input class="desk-input" id="deskEmail" type="email" placeholder="Company email" autocomplete="email" aria-label="Company email">
@@ -533,7 +534,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <p class="desk-err" id="deskErr">Something went wrong. Please contact the desk directly below.</p>
     <div class="desk-done" id="deskDone"><p>Your inquiry has been received. The desk will be in touch shortly.</p></div>
   </div>
-  <p class="desk-direct"><a href="mailto:desk@canyongm.com?subject=Compute%20Desk%20Inquiry%20%E2%80%94%20Buy%20%2F%20Sell%20GPU%20Capacity">Or contact the desk directly.</a></p>
+  <p class="desk-direct"><a href="mailto:desk@canyongm.com?subject=Compute%20Desk%20Inquiry%20%E2%80%94%20Buy%20%2F%20Sell%20%2F%20Colocate">Or contact the desk directly.</a></p>
   </div>
 
   <div class="alumni">
@@ -556,6 +557,10 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Sellers</h3><span class="acc-ic"></span></div>
       <div class="acc-body"><p>Place idle or forward capacity with institutional buyers through the desk, without building an internal sales function.</p></div>
+    </section>
+    <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Owners</h3><span class="acc-ic"></span></div>
+      <div class="acc-body"><p>Place your hardware with a host facility through the desk, with power, space, and connectivity contracted directly with the provider.</p></div>
     </section>
   </div>
 </section>
@@ -748,7 +753,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   var box=document.getElementById('deskBox');if(!box)return;
   var side='Buy';
   var tabs=box.querySelectorAll('.desk-tab');
-  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');side=t.getAttribute('data-side');});});
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
   var goBtn=document.getElementById('deskGo');
   var errEl=document.getElementById('deskErr');
   function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';errEl.textContent=msg;errEl.style.display='block';}
