@@ -475,6 +475,8 @@ header::after{left:var(--space-1);right:var(--space-1)}
 #opening .opening__ground{background-image:radial-gradient(rgba(47,107,255,.45) 1px, transparent 1.1px);background-size:16px 16px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
+<style data-canyon="turnstile">.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
 <body>
 <!-- header and menu -->
@@ -529,6 +531,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <input class="desk-input" id="deskNote" type="text" placeholder="e.g. 512 H100s for 12 months" autocomplete="off" aria-label="Request details">
     <input class="desk-input" id="deskEmail" type="email" placeholder="Company email" autocomplete="email" aria-label="Company email">
     <input type="checkbox" name="botcheck" id="deskBot" style="display:none">
+    <div class="desk-ts" id="deskTs"></div>
     <button type="button" class="desk-go" id="deskGo">Request Quote</button>
     <p class="desk-err" id="deskErr">Something went wrong. Please contact the desk directly below.</p>
     <div class="desk-done" id="deskDone"><p>Your inquiry has been received. The desk will be in touch shortly.</p></div>
@@ -755,17 +758,34 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
   var goBtn=document.getElementById('deskGo');
   var errEl=document.getElementById('deskErr');
-  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';errEl.textContent=msg;errEl.style.display='block';}
+  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';errEl.textContent=msg;errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
+  var tsId=null;
+  function withToken(cb){
+    var tries=0;
+    (function wait(){
+      if(window.turnstile){
+        if(tsId===null){
+          tsId=turnstile.render('#deskTs',{sitekey:'0x4AAAAAAGfEtXJo_2QIDubC',execution:'execute',callback:function(token){cb(token);},'error-callback':function(){fail('Verification failed. Please try again.');},'timeout-callback':function(){fail('Verification timed out. Please try again.');}});
+        }
+        turnstile.execute(tsId);
+        return;
+      }
+      if(++tries>25){fail('Something went wrong. Please contact the desk directly below.');return;}
+      setTimeout(wait,200);
+    })();
+  }
   function go(){
     if(document.getElementById('deskBot').checked)return;
     var note=document.getElementById('deskNote').value.trim();
     var email=document.getElementById('deskEmail').value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('Please add your company email.');return;} var domain=email.slice(email.lastIndexOf('@')+1).toLowerCase(); var freeDomains=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.net','mail.com','email.com','yandex.com','yandex.ru','zoho.com','zohomail.com','fastmail.com','tutanota.com','tuta.com','hushmail.com','mail.ru','bk.ru','inbox.ru','list.ru','qq.com','163.com','126.com','sina.com','rediffmail.com','web.de','naver.com','daum.net','hanmail.net','seznam.cz','wp.pl','o2.pl','interia.pl','rambler.ru','ya.ru','ukr.net']; if(freeDomains.indexOf(domain)>-1){fail('Please use your company email.');return;}
     goBtn.disabled=true;goBtn.textContent='Sending…';errEl.style.display='none';
+    withToken(function(token){send(token);});
+    function send(token){
     fetch('/api/inquiry',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({side:side,note:note,email:email,botcheck:false})
+      body:JSON.stringify({side:side,note:note,email:email,botcheck:false,token:token})
     }).then(function(r){if(!r.ok)throw new Error('send failed');return r.json();}).then(function(){
       box.querySelector('.desk-tabs').style.display='none';
       document.getElementById('deskNote').style.display='none';
@@ -773,6 +793,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
       goBtn.style.display='none';
       document.getElementById('deskDone').style.display='block';
     }).catch(function(){fail('Something went wrong. Please contact the desk directly below.');});
+    }
   }
   goBtn.addEventListener('click',go);
   [document.getElementById('deskNote'),document.getElementById('deskEmail')].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});});
