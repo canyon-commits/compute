@@ -475,6 +475,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 <style data-canyon="cc-dots">
 #opening .opening__ground{background-image:radial-gradient(rgba(47,107,255,.5) 1.4px, transparent 1.5px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 120px, #000 66%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, #000 120px, #000 66%, transparent 100%)}
 </style>
+<style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
 </head>
 <body>
 <!-- header and menu -->
@@ -627,7 +628,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mmenu.class
 window.addEventListener('popstate',function(){show(routeFromLocation());});
 window.addEventListener('hashchange',function(){var n=routeFromLocation();if(n!==current)show(n);});
 var lastY=0;
-window.addEventListener('scroll',function(){var y=window.scrollY;document.body.classList.toggle('past',y>40);document.body.classList.toggle('scrolled',y>140&&y>lastY);lastY=y;},{passive:true});
+window.addEventListener('scroll',function(){var y=window.scrollY;document.body.classList.toggle('past',y>8);document.body.classList.toggle('scrolled',y>140&&y>lastY);lastY=y;},{passive:true});
 show(routeFromLocation());
 </script>
 
