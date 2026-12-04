@@ -7,6 +7,14 @@
     {
       "source": "/contact",
       "destination": "/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
     }
   ],
   "redirects": [
