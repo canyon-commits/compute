@@ -14,11 +14,11 @@ const PAGES = {
   },
   '/privacy': {
     title: 'Privacy policy | Canyon Compute',
-    description: 'Privacy policy for Canyon Compute, including the company email and request details collected through the quote form.'
+    description: 'Privacy policy for Canyon Compute. The quote form collects the side of the request, the request details, and a company email.'
   },
   '/disclaimer': {
     title: 'Disclaimer | Canyon Compute',
-    description: 'Disclaimer for Canyon Compute. Canyon Compute acts as an intermediary and is not a party to transactions between buyers and sellers.'
+    description: 'Disclaimer for Canyon Compute. Information on this site is general, and capacity, pricing, and specifications are indicative.'
   }
 };
 
