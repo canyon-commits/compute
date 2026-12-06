@@ -1,10 +1,7 @@
 <!doctype html>
 <!--
-  PREVIEW ONLY — not deployed.
-  Pages build: separate switchable views (Home / About / Compute / Contact / Privacy / Disclaimer);
-  menu carries About / Compute / Contact only; fonts inlined; metadata and form wiring at parity with canyongm.com.
-  Adapted to Canyon Global copy from canyongm.com: black background, his line and font colours,
-  no menu numbers, no chapter indicator, no fluff labels, his two-line hamburger.
+  Canyon Compute. Home, About, Contact, Privacy, and Disclaimer are views in this file.
+  Menu: About, Contact, and Canyon Global. The wordmark is the two-line Host Grotesk logo.
 -->
 <html lang="en">
 <head>
@@ -198,7 +195,7 @@ body { background: #000; color: #fff; }
 .m-btn { background: #fff; color: #000; }
 .m-btn::before, .m-btn::after { background: #a6a6a6; }
 
-.footer-mark { display: block; height: auto; width: auto; margin-top: 38px; font-family: "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 15.71px; letter-spacing: 0; line-height: 1; text-transform: uppercase; white-space: nowrap; color: #fff; }
+.footer-mark { display: block; height: 44px; width: auto; margin-top: 38px; }
 #opening .opening__first { margin-top: 0; }
 #opening .opening__ground { background: #000; }
 #opening .opening__lead { color: #a6a6a6; }
@@ -301,7 +298,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:9999;height:80px;display:flex
 body.scrolled header{transform:translateY(-80px)}
 body.menu-open header{transform:none!important}
 .hbar{width:100%;max-width:1576px;margin:0 auto;padding:0 4.5vw;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:"Host Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:27px;letter-spacing:0.002em;text-transform:uppercase;line-height:1;white-space:nowrap;color:#fff}
+.logo{display:flex;align-items:center;flex:none;line-height:0}
+.logo img{display:block;height:32px;width:auto}
+@media(min-width:768px){.logo img{height:38px}}
 #burger{display:block;background:none;border:none;cursor:pointer;width:44px;height:44px;position:relative;z-index:10001;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
 #burger i{position:absolute;left:4px;width:36px;height:1.5px;background:#fff;transition:.3s}
 #burger i:nth-child(1){top:17px}
@@ -318,21 +317,15 @@ body.menu-open header{transform:none!important}
 
 
 body.menu-open header{background:transparent;transform:none}
-body.menu-open .logo{color:#fff}
 body.menu-open #burger i{background:#fff}
 body.past header{background:#000}
 body.past.menu-open header{background:transparent}
 header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .6s ease}
-.logo{font-weight:700;letter-spacing:0;flex:none}
 
 
 
 header{height:calc(80px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 body.scrolled header{transform:none}
-header .logo svg{display:block;height:15px;width:auto}
-@media(min-width:768px){header .logo svg{height:18px}}
-@media(max-width:359px){header .logo svg{height:13px}}
-@media(max-width:359px){.logo{font-size:20px}}
 
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.12);opacity:0;transition:opacity .3s ease}
 body.past header::after{opacity:1}
@@ -473,7 +466,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 <!-- header and menu -->
 <header>
   <div class="hbar">
-    <a href="/" data-route="home" class="logo">CANYON COMPUTE</a>
+    <a href="/" data-route="home" class="logo"><img src="/canyon-compute-wordmark-white.svg" alt="Canyon Compute"></a>
     <button id="burger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i></i><i></i></button>
   </div>
 </header>
@@ -570,7 +563,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
   <h1 id="privacy-title" class="m-text-3">Privacy policy</h1>
   <div class="rule"></div>
   <div class="legal">
-    <p class="eff">Effective Date: November 2026</p>
+    <p class="eff">Effective Date: December 2026</p>
     <p>This Privacy Notice is issued by Canyon Global (“Canyon”, “we”, “us”). We are the data controller of the personal information described below.</p>
     <h3>Information We Collect</h3>
     <p>We collect only the information you voluntarily provide to us. When you submit the quote form on this website, we collect the company email and the request details you enter. When you contact us by sending an email to one of the addresses listed on our website, we collect the personal information you choose to provide. This typically includes your name, email address, and any information contained in your message or attachments.</p>
@@ -619,7 +612,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 <!-- footer: his wordmark, tagline, Firm, Locations, © line, Disclaimer / Privacy policy -->
 <footer id="footer" data-cg-section="footer">
   <div class="fline"></div>
-  <p class="footer-mark">CANYON COMPUTE</p>
+  <img class="footer-mark" src="/canyon-compute-wordmark-white.svg" alt="Canyon Compute">
   <p class="ftag">Canyon Compute is a business of <a href="https://www.canyongm.com">Canyon Global</a>.</p>
   <p class="fmail"><a href="mailto:desk@canyongm.com">desk@canyongm.com</a></p>
   <div class="footer__cols l-grid">
