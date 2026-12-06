@@ -359,7 +359,7 @@ header::after{left:24px;right:24px}
 #compute .wtd{max-width:760px;margin-left:auto;margin-right:auto}
 #compute .wtd p{max-width:none}
 #contact>.page-eye,#contact>.contact__title,#contact>.contact-blocks{max-width:980px;margin-left:auto;margin-right:auto}
-#privacy>h2,#disclaimer>h2{max-width:760px;margin-left:auto;margin-right:auto}
+#privacy>h1,#disclaimer>h1{max-width:760px;margin-left:auto;margin-right:auto}
 #privacy .rule,#disclaimer .rule,#privacy .legal,#disclaimer .legal{margin-left:auto;margin-right:auto}
 }
 </style>
@@ -509,15 +509,15 @@ header::after{left:var(--space-1);right:var(--space-1)}
   <div class="l-grid">
     <div class="sec-head">
       <p class="page-eye">Compute</p>
-      <h2 id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Dedicated GPU capacity at fixed rates</h2>
+      <h1 id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Dedicated GPU capacity at fixed rates</h1>
     </div>
     <p class="sec-intro m-text" data-cg-motion="rise" data-cg-enter="92%">Canyon Compute arranges dedicated GPU capacity at fixed rates, between institutional buyers and sellers.</p>
   </div>
   <div class="desk-box" id="form" data-cg-motion="rise" data-cg-enter="92%">
     <div class="desk-tabs">
-      <button type="button" class="desk-tab active" data-side="Buy">Buy</button>
-      <button type="button" class="desk-tab" data-side="Sell">Sell</button>
-      <button type="button" class="desk-tab" data-side="Colocate">Colocate</button>
+      <button type="button" class="desk-tab active" data-side="Buy" aria-pressed="true">Buy</button>
+      <button type="button" class="desk-tab" data-side="Sell" aria-pressed="false">Sell</button>
+      <button type="button" class="desk-tab" data-side="Colocate" aria-pressed="false">Colocate</button>
     </div>
     <input class="desk-input" id="deskNote" type="text" placeholder="e.g. 512 H100s for 12 months" autocomplete="off" aria-label="Request details">
     <input class="desk-input" id="deskEmail" type="email" placeholder="Company email" autocomplete="email" aria-label="Company email">
@@ -556,7 +556,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 
 <section id="contact" data-view="contact" data-cg-section="contact" aria-labelledby="contact-title">
   <p class="page-eye">Contact</p>
-  <h2 id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Get in</span> <span class="contact__line contact__line--b">touch</span></h2>
+  <h1 id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Get in</span> <span class="contact__line contact__line--b">touch</span></h1>
   <div class="contact-blocks l-grid">
     <div class="cblock">
       <h3 class="m-text-7">Compute Desk</h3>
@@ -567,7 +567,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 </section>
 
 <section id="privacy" data-view="privacy" data-cg-section="privacy" aria-labelledby="privacy-title">
-  <h2 id="privacy-title" class="m-text-3">Privacy policy</h2>
+  <h1 id="privacy-title" class="m-text-3">Privacy policy</h1>
   <div class="rule"></div>
   <div class="legal">
     <p class="eff">Effective Date: November 2026</p>
@@ -607,7 +607,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 </section>
 
 <section id="disclaimer" data-view="disclaimer" data-cg-section="disclaimer" aria-labelledby="disclaimer-title">
-  <h2 id="disclaimer-title" class="m-text-3">Disclaimer</h2>
+  <h1 id="disclaimer-title" class="m-text-3">Disclaimer</h1>
   <div class="rule"></div>
   <div class="legal">
     <p>Unless otherwise specified, all communications and content on this website are issued by Canyon Global. This website is provided for general information purposes only and is subject to change without notice. The information contained herein does not constitute an offer, solicitation, or invitation to buy or sell any securities or investment products, nor does it constitute investment advisory services, a personal recommendation, or an invitation to engage in any transaction. Nothing on this website should be relied upon in connection with any investment decision. The information provided is not intended to, and does not, constitute financial, accounting, tax, legal, investment, or other professional advice or services. Prospective investors should consult with their own independent legal, tax, financial, and other professional advisors before making any investment.</p>
@@ -684,6 +684,7 @@ function show(n){
   closeMenu();
   Object.keys(views).forEach(function(k){var el=document.getElementById(views[k]);if(el)el.classList.toggle('active',k===n);});
   document.body.setAttribute('data-route',n);
+  document.querySelectorAll('a[data-route]').forEach(function(a){if(a.getAttribute('data-route')===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   applyMeta(n);
   current=n;
   if(location.hash && !anchorEl()){try{history.replaceState(null,'',paths[n]);}catch(e){}}
@@ -818,7 +819,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   var box=document.getElementById('form');if(!box)return;
   var side='Buy';
   var tabs=box.querySelectorAll('.desk-tab');
-  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
+  tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});t.classList.add('active');t.setAttribute('aria-pressed','true');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
   var goBtn=document.getElementById('deskGo');
   var errEl=document.getElementById('deskErr');
   function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';errEl.textContent=msg;errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
