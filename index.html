@@ -344,8 +344,8 @@ header::after{left:24px;right:24px}
 #about .l-grid,#compute .l-grid{display:block;max-width:760px;margin-left:auto;margin-right:auto}
 #about .sec-intro,#compute .sec-intro{max-width:none}
 .acc-list{margin-left:auto;margin-right:auto}
-#compute .wtd,#compute #managed{max-width:760px;margin-left:auto;margin-right:auto}
-#compute .wtd p,#compute #managed p:not(.page-eye){max-width:none}
+#compute .wtd{max-width:760px;margin-left:auto;margin-right:auto}
+#compute .wtd p{max-width:none}
 #contact>.page-eye,#contact>.contact__title,#contact>.contact-blocks{max-width:980px;margin-left:auto;margin-right:auto}
 #privacy>h1,#disclaimer>h1{max-width:760px;margin-left:auto;margin-right:auto}
 #privacy .rule,#disclaimer .rule,#privacy .legal,#disclaimer .legal{margin-left:auto;margin-right:auto}
@@ -454,11 +454,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
 <style data-canyon="turnstile">.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
-<style data-canyon="form-anchor">#form,#managed{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
-#managed{margin-top:88px}
-#managed h2{margin:0}
-#managed p:not(.page-eye){margin-top:18px;max-width:760px;font-size:16px;line-height:1.65;color:#fff}
-#managed h3{margin:28px 0 0}</style>
+<style data-canyon="form-anchor">#form,#managed{scroll-margin-top:calc(96px + env(safe-area-inset-top))}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
 <body>
@@ -542,26 +538,10 @@ header::after{left:var(--space-1);right:var(--space-1)}
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Colocation</h3><span class="acc-ic"></span></div>
       <div class="acc-body"><p>Place your hardware with a host facility through the desk, with power, space, and connectivity contracted directly with the provider.</p></div>
     </section>
-    <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
-      <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Managed</h3><span class="acc-ic"></span></div>
-      <div class="acc-body"><p>We manage deployment, operations and tenant contracts for GPU hardware you own.</p></div>
+    <section class="acc" id="managed" data-cg-motion="rise" data-cg-enter="92%">
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Managed GPU</h3><span class="acc-ic"></span></div>
+      <div class="acc-body"><p>Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p><p>We source a host facility and secure power, space and connectivity, manage monitoring, maintenance and cluster operations through our operating partners, and place capacity with institutional buyers through the desk. For new clusters, we source the equipment and the site.</p><p>Fees: a fixed setup fee, a monthly management fee per server, and a placement fee on signed tenant contracts. Quoted per deployment.</p></div>
     </section>
-  </div>
-
-  <div id="managed">
-    <p class="page-eye">Managed GPU</p>
-    <h2 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Managed GPU for owners</h2>
-    <p data-cg-motion="rise" data-cg-enter="92%">Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p>
-    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Deployment</h3>
-    <p>We source a host facility and secure power, space and connectivity for your hardware.</p>
-    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Operations</h3>
-    <p>We manage monitoring, maintenance and cluster operations through our operating partners.</p>
-    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Tenants</h3>
-    <p>We place your capacity with institutional buyers through the desk.</p>
-    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Procurement</h3>
-    <p>For new clusters, we source the equipment and the site.</p>
-    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Fees</h3>
-    <p>A fixed setup fee, a monthly management fee per server, and a placement fee on signed tenant contracts. Quoted per deployment.</p>
   </div>
 </section>
 
@@ -606,7 +586,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <p>We operate internationally, and the information you provide may be transferred to and processed in the United States and other countries where we do business. Where required by applicable law, we take appropriate safeguards to protect your information in connection with such transfers.</p>
     <h3>Data Retention</h3>
     <p>We retain the personal information you provide only for as long as necessary to respond to your inquiry, to arrange a compute transaction, and for legal purposes, after which it is deleted.</p>
-    <h3>How we protect information</h3>
+    <h3>How We Protect Information</h3>
     <p>We have implemented and maintained reasonable administrative, technical, and physical safeguards designed to protect the personal information we collect from unauthorized access, use, or disclosure.</p>
     <h3>Your Data Rights</h3>
     <p>Depending on where you live, including California and the United Kingdom, you may have rights regarding your personal information, which may include the right to access, correct, or delete your information, to restrict or object to its processing, and to data portability. To exercise any of these rights, please contact us using the information provided in the “Contact Information” section. We will respond to your request in accordance with applicable law.</p>
@@ -688,8 +668,17 @@ function anchorEl(){
   if(!id||views[id]||id==='about'||id==='opening'||id==='home') return null;
   return document.getElementById(id);
 }
+function openManaged(){
+  var acc=document.getElementById('managed');
+  if(!acc) return;
+  document.querySelectorAll('.acc.open').forEach(function(a){if(a===acc)return;a.classList.remove('open');var h=a.querySelector('.acc-head');if(h)h.setAttribute('aria-expanded','false');});
+  acc.classList.add('open');
+  var head=acc.querySelector('.acc-head');
+  if(head) head.setAttribute('aria-expanded','true');
+}
 function settleScroll(){
   var el=anchorEl();
+  if((location.hash||'')==='#managed') openManaged();
   if(el) el.scrollIntoView({block:'start'});
   else window.scrollTo(0,0);
 }
@@ -711,7 +700,7 @@ function show(n){
 document.querySelectorAll('a[data-route]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var r=a.getAttribute('data-route');if(!views[r])return;var dest=paths[r]+(a.hash||'');if((location.pathname+location.hash)===dest)show(r);else{try{history.pushState(null,'',dest);}catch(err){}show(r);}});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mmenu.classList.contains('open'))toggleMenu();});
 window.addEventListener('popstate',function(){show(routeFromLocation());});
-window.addEventListener('hashchange',function(){var n=routeFromLocation();if(n!==current)show(n);});
+window.addEventListener('hashchange',function(){var n=routeFromLocation();if(n!==current)show(n);else if((location.hash||'')==='#managed'){openManaged();var el=document.getElementById('managed');if(el)el.scrollIntoView({block:'start'});}});
 var lastY=0;
 window.addEventListener('scroll',function(){var y=window.scrollY;document.body.classList.toggle('past',y>8);document.body.classList.toggle('scrolled',y>140&&y>lastY);lastY=y;},{passive:true});
 show(routeFromLocation());
