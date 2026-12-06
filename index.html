@@ -195,7 +195,7 @@ body { background: #000; color: #fff; }
 .m-btn { background: #fff; color: #000; }
 .m-btn::before, .m-btn::after { background: #a6a6a6; }
 
-.footer-mark { display: block; height: 44px; width: auto; margin-top: 38px; }
+.footer-mark { display: block; height: 44px; width: auto; margin: 38px 0 32px; }
 #opening .opening__first { margin-top: 0; }
 #opening .opening__ground { background: #000; }
 #opening .opening__lead { color: #a6a6a6; }
@@ -247,14 +247,6 @@ body { background: #000; color: #fff; }
 .legal a { color: #D9D9D9; }
 #footer { background: #000; color: #fff; padding-top: 0; }
 #footer .fline { height: 1px; background: rgba(255,255,255,.12); }
-.ftag { font-size: 15px; color: #a6a6a6; margin: 20px 0 12px; }
-.ftag a { color: #a6a6a6; }
-.ftag a:hover { color: #fff; }
-.fmail { font-size: 15px; margin: 0 0 30px; }
-.fmail a { color: #a6a6a6; }
-.fmail a:hover { color: #fff; }
-@media (min-width: 768px) {.ftag { font-size: 18px; }
-.fmail { font-size: 18px; }}
 #footer .footer__cols { border-top: 0; margin-top: 0; padding-top: 0; }
 .fcol-h { font-size: 15px; font-weight: 500; color: #fff; }
 @media (min-width: 768px) {.fcol-h { font-size: 18px; }}
@@ -489,7 +481,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
       <div>
         <p class="m-text-5 opening__lead">Canyon Compute arranges dedicated GPU capacity at fixed rates, between institutional buyers and sellers.</p>
         <div class="opening__actions">
-          <a class="m-btn" href="/about#form" data-route="compute"><span class="m-btn__label">Learn More</span></a>
+          <a class="m-btn" href="/about" data-route="compute"><span class="m-btn__label">Learn More</span></a>
         </div>
       </div>
     </div>
@@ -613,14 +605,12 @@ header::after{left:var(--space-1);right:var(--space-1)}
 <footer id="footer" data-cg-section="footer">
   <div class="fline"></div>
   <img class="footer-mark" src="/canyon-compute-wordmark-white.svg" alt="Canyon Compute">
-  <p class="ftag">Canyon Compute is a business of <a href="https://www.canyongm.com">Canyon Global</a>.</p>
-  <p class="fmail"><a href="mailto:desk@canyongm.com">desk@canyongm.com</a></p>
   <div class="footer__cols l-grid">
     <div class="footer__col">
       <p class="fcol-h">Firm</p>
       <ul>
         <li><a href="/about" data-route="compute">About</a></li>
-        <li><a href="/contact" data-route="contact">Contact</a></li>
+        <li><a href="/about#form" data-route="compute">Contact</a></li>
       </ul>
     </div>
     <div class="footer__col">
