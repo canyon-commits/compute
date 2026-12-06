@@ -496,10 +496,10 @@ header::after{left:var(--space-1);right:var(--space-1)}
   <div class="compute-hero">
   <div class="l-grid">
     <div class="sec-head">
-      <p class="page-eye">Compute</p>
-      <h1 id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Dedicated GPU capacity at fixed rates</h1>
+      <p class="page-eye">About</p>
+      <h1 id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Single desk for GPU&nbsp;capacity</h1>
     </div>
-    <p class="sec-intro m-text" data-cg-motion="rise" data-cg-enter="92%">Canyon Compute arranges dedicated GPU capacity at fixed rates, between institutional buyers and sellers.</p>
+    <p class="sec-intro m-text" data-cg-motion="rise" data-cg-enter="92%">Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.</p>
   </div>
   <div class="desk-box" id="form" data-cg-motion="rise" data-cg-enter="92%">
     <div class="desk-tabs">
@@ -515,11 +515,11 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <p class="desk-err" id="deskErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
     <div class="desk-done" id="deskDone"><p>Your inquiry has been received. The desk will be in touch shortly.</p></div>
   </div>
-  <p class="desk-direct"><a href="#managed">Or explore Managed GPU.</a></p>
+  <p class="desk-direct"><a href="/about#managed" data-route="compute">Or explore Managed GPU.</a></p>
   </div>
 
   <div class="wtd">
-    <h2 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">What We Do</h2>
+    <h2 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">What the Desk Does</h2>
     <p>The desk sources dedicated capacity across H100, H200, B200, and B300 systems, among others, for terms from short-term reservations to multi-year contracts.</p>
     <p>Requests specify GPU type, cluster size, start date, and term. The desk returns a firm quote in GPU-hours, sourced from data centers, neoclouds, and fleet owners.</p>
     <p>Canyon Compute arranges the transaction. Capacity and payment settle directly between the counterparties.</p>
@@ -528,7 +528,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
   <div class="acc-list">
     <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Buyers</h3><span class="acc-ic"></span></div>
-      <div class="acc-body"><p>Dedicated GPU capacity at fixed rates. Contracted directly with the provider through a single desk.</p></div>
+      <div class="acc-body"><p>Secure dedicated GPU capacity at fixed rates, contracted directly with the provider through a single desk.</p></div>
     </section>
     <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Sellers</h3><span class="acc-ic"></span></div>
@@ -540,7 +540,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     </section>
     <section class="acc" id="managed" data-cg-motion="rise" data-cg-enter="92%">
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Managed GPU</h3><span class="acc-ic"></span></div>
-      <div class="acc-body"><p>Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p><p>We source a host facility and secure power, space and connectivity, manage monitoring, maintenance and cluster operations through our operating partners, and place capacity with institutional buyers through the desk. For new clusters, we source the equipment and the site.</p><p>Fees: a fixed setup fee, a monthly management fee per server, and a placement fee on signed tenant contracts. Quoted per deployment.</p></div>
+      <div class="acc-body"><p>Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p><p>The desk sources a host facility and secures power, space and connectivity, manages monitoring, maintenance and cluster operations through operating partners, and places capacity with institutional buyers. For new clusters, the desk sources the equipment and the site.</p><p>Fees: a fixed setup fee, a monthly management fee per server, and a placement fee on signed tenant contracts. Quoted per deployment.</p></div>
     </section>
   </div>
 </section>
@@ -676,9 +676,13 @@ function openManaged(){
   var head=acc.querySelector('.acc-head');
   if(head) head.setAttribute('aria-expanded','true');
 }
+function closeAccordions(){
+  document.querySelectorAll('.acc.open').forEach(function(a){a.classList.remove('open');var h=a.querySelector('.acc-head');if(h)h.setAttribute('aria-expanded','false');});
+}
 function settleScroll(){
   var el=anchorEl();
   if((location.hash||'')==='#managed') openManaged();
+  else closeAccordions();
   if(el) el.scrollIntoView({block:'start'});
   else window.scrollTo(0,0);
 }
