@@ -230,6 +230,7 @@ body { background: #000; color: #fff; }
 .desk-done { display: none; padding: 26px 0 10px; text-align: center; }
 .desk-done p { color: #fff; font-size: 16px; line-height: 1.65; }
 .desk-err { display: none; margin-top: 14px; color: #DEDEDE; font-size: 16px; text-align: center; }
+.desk-err a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .desk-direct { margin-top: 24px; max-width: 640px; font-size: 16px; }
 .desk-direct a { color: #a6a6a6; font-family: var(--font-1); font-weight: 500; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(166,166,166,.45); text-underline-offset: 5px; transition: color .2s; }
 .desk-direct a:hover,
@@ -343,8 +344,8 @@ header::after{left:24px;right:24px}
 #about .l-grid,#compute .l-grid{display:block;max-width:760px;margin-left:auto;margin-right:auto}
 #about .sec-intro,#compute .sec-intro{max-width:none}
 .acc-list{margin-left:auto;margin-right:auto}
-#compute .wtd{max-width:760px;margin-left:auto;margin-right:auto}
-#compute .wtd p{max-width:none}
+#compute .wtd,#compute #managed{max-width:760px;margin-left:auto;margin-right:auto}
+#compute .wtd p,#compute #managed p:not(.page-eye){max-width:none}
 #contact>.page-eye,#contact>.contact__title,#contact>.contact-blocks{max-width:980px;margin-left:auto;margin-right:auto}
 #privacy>h1,#disclaimer>h1{max-width:760px;margin-left:auto;margin-right:auto}
 #privacy .rule,#disclaimer .rule,#privacy .legal,#disclaimer .legal{margin-left:auto;margin-right:auto}
@@ -453,7 +454,11 @@ header::after{left:var(--space-1);right:var(--space-1)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
 <style data-canyon="turnstile">.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
-<style data-canyon="form-anchor">#form{scroll-margin-top:calc(96px + env(safe-area-inset-top))}</style>
+<style data-canyon="form-anchor">#form,#managed{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
+#managed{margin-top:88px}
+#managed h2{margin:0}
+#managed p:not(.page-eye){margin-top:18px;max-width:760px;font-size:16px;line-height:1.65;color:#fff}
+#managed h3{margin:28px 0 0}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
 <body>
@@ -511,10 +516,10 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <input type="checkbox" name="botcheck" id="deskBot" style="display:none">
     <div class="desk-ts" id="deskTs"></div>
     <button type="button" class="desk-go" id="deskGo">Request Quote</button>
-    <p class="desk-err" id="deskErr">Something went wrong. Please contact the desk directly below.</p>
+    <p class="desk-err" id="deskErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
     <div class="desk-done" id="deskDone"><p>Your inquiry has been received. The desk will be in touch shortly.</p></div>
   </div>
-  <p class="desk-direct"><a href="mailto:desk@canyongm.com?subject=Compute%20Desk%20Inquiry%20-%20Buy%20%2F%20Sell%20%2F%20Colocate">Or contact the desk directly.</a></p>
+  <p class="desk-direct"><a href="#managed">Or explore Managed GPU.</a></p>
   </div>
 
   <div class="wtd">
@@ -537,6 +542,26 @@ header::after{left:var(--space-1);right:var(--space-1)}
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Colocation</h3><span class="acc-ic"></span></div>
       <div class="acc-body"><p>Place your hardware with a host facility through the desk, with power, space, and connectivity contracted directly with the provider.</p></div>
     </section>
+    <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
+      <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">For Managed</h3><span class="acc-ic"></span></div>
+      <div class="acc-body"><p>We manage deployment, operations and tenant contracts for GPU hardware you own.</p></div>
+    </section>
+  </div>
+
+  <div id="managed">
+    <p class="page-eye">Managed GPU</p>
+    <h2 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Managed GPU for owners</h2>
+    <p data-cg-motion="rise" data-cg-enter="92%">Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p>
+    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Deployment</h3>
+    <p>We source a host facility and secure power, space and connectivity for your hardware.</p>
+    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Operations</h3>
+    <p>We manage monitoring, maintenance and cluster operations through our operating partners.</p>
+    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Tenants</h3>
+    <p>We place your capacity with institutional buyers through the desk.</p>
+    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Procurement</h3>
+    <p>For new clusters, we source the equipment and the site.</p>
+    <h3 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">Fees</h3>
+    <p>A fixed setup fee, a monthly management fee per server, and a placement fee on signed tenant contracts. Quoted per deployment.</p>
   </div>
 </section>
 
@@ -811,7 +836,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});t.classList.add('active');t.setAttribute('aria-pressed','true');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
   var goBtn=document.getElementById('deskGo');
   var errEl=document.getElementById('deskErr');
-  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';errEl.textContent=msg;errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
+  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';if(msg.indexOf('desk@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
   var tsId=null;
   function withToken(cb){
     var tries=0;
@@ -823,7 +848,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
         turnstile.execute(tsId);
         return;
       }
-      if(++tries>25){fail('Something went wrong. Please contact the desk directly below.');return;}
+      if(++tries>25){fail('Something went wrong. Please email desk@canyongm.com.');return;}
       setTimeout(wait,200);
     })();
   }
@@ -845,7 +870,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
       document.getElementById('deskEmail').style.display='none';
       goBtn.style.display='none';
       document.getElementById('deskDone').style.display='block';
-    }).catch(function(){fail('Something went wrong. Please contact the desk directly below.');});
+    }).catch(function(){fail('Something went wrong. Please email desk@canyongm.com.');});
     }
   }
   goBtn.addEventListener('click',go);
