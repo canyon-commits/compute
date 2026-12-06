@@ -474,8 +474,8 @@ header::after{left:var(--space-1);right:var(--space-1)}
 select.desk-input{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a6a6a6' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:44px;font-size:16px;-webkit-appearance:none;appearance:none}
 select.desk-input:invalid{color:#868686}
 select.desk-input option{color:#fff}
-.mg-grid{display:grid;grid-template-columns:1fr;margin-top:32px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}
-.mg-grid li{min-width:0;padding:28px 24px 32px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#2f2f2f;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
+.mg-grid li{min-width:0;padding:28px 24px 32px;background:#131313}
 .mg-num{display:block;margin-bottom:20px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#a6a6a6}
 .mg-grid h3{margin:0}
 .mg-grid p{margin:14px 0 0;font-size:16px;line-height:1.65;color:#a6a6a6}
@@ -662,7 +662,7 @@ select.desk-input option{color:#fff}
   <div class="contact-blocks l-grid">
     <div class="cblock">
       <h3 class="m-text-7">Compute Desk</h3>
-      <p class="m-text cblock__sub">For Compute Desk inquiries.</p>
+      <p class="m-text cblock__sub">For capacity, colocation and managed GPU inquiries.</p>
       <p class="m-text"><a href="mailto:desk@canyongm.com">desk@canyongm.com</a></p>
     </div>
   </div>
