@@ -5,6 +5,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/managed",
+      "destination": "/index.html"
+    },
+    {
       "source": "/contact",
       "destination": "/index.html"
     },
