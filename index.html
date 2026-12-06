@@ -463,14 +463,23 @@ header::after{left:var(--space-1);right:var(--space-1)}
 .mg-hero .sec-intro{color:#a6a6a6}
 .mg-cta{margin-top:36px}
 #managed .mg-cta .m-btn{border-radius:999px}
-.mg-how{margin-top:96px}
-.mg-how h2,.mg-fees-head h2,.mg-proposal h2{margin:0}
+.mg-how,.mg-ask{margin-top:96px}
+.mg-how h2,.mg-fees-head h2,.mg-ask h2{margin:0}
+.mg-ask-lead{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
+.mg-ask .desk-box{margin-top:32px}
+.mg-fields{display:grid;gap:16px}
+.mg-pair{display:grid;gap:16px}
+.mg-field label{display:block;margin:0 0 8px;font-size:13px;font-weight:500;color:#a6a6a6}
+.mg-field .desk-input{margin-top:0}
+select.desk-input{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a6a6a6' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:44px;font-size:16px;-webkit-appearance:none;appearance:none}
+select.desk-input:invalid{color:#868686}
+select.desk-input option{color:#fff}
 .mg-grid{display:grid;grid-template-columns:1fr;margin-top:32px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}
 .mg-grid li{min-width:0;padding:28px 24px 32px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
 .mg-num{display:block;margin-bottom:20px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#a6a6a6}
 .mg-grid h3{margin:0}
 .mg-grid p{margin:14px 0 0;font-size:16px;line-height:1.65;color:#a6a6a6}
-.mg-fees{margin-top:88px;background:#111;border:1px solid rgba(255,255,255,.12)}
+.mg-fees{margin-top:88px;background:#131313;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
 .mg-fees-head{padding:32px 28px 28px}
 .mg-fees-head p{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
 .mg-fees-split{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.12)}
@@ -481,8 +490,8 @@ header::after{left:var(--space-1);right:var(--space-1)}
 .mg-row{display:grid;gap:6px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
 .mg-row dt{font-size:16px;font-weight:500;color:#fff}
 .mg-row dd{margin:0;font-size:15px;line-height:1.55;color:#a6a6a6}
-.mg-proposal{margin-top:88px}
 .mg-proposal textarea.desk-input{min-height:128px;resize:vertical;line-height:1.5}
+@media(min-width:768px){.mg-pair{grid-template-columns:1fr 1fr}}
 @media(min-width:768px){
 .mg-grid{grid-template-columns:1fr 1fr}
 .mg-fees-split{grid-template-columns:1fr 1fr}
@@ -621,16 +630,28 @@ header::after{left:var(--space-1);right:var(--space-1)}
       </div>
     </section>
 
-    <div class="desk-box mg-proposal" id="proposal" data-cg-motion="rise" data-cg-enter="92%">
-      <h2 class="m-text-7">Request Proposal</h2>
-      <textarea class="desk-input" id="proposalNote" rows="4" placeholder="e.g. 64 H100 servers, Texas, live from March" aria-label="Request details"></textarea>
-      <input class="desk-input" id="proposalEmail" type="email" placeholder="Company email" autocomplete="email" aria-label="Company email">
-      <input type="checkbox" name="botcheck" id="proposalBot" style="display:none">
-      <div class="desk-ts" id="proposalTs"></div>
-      <button type="button" class="desk-go" id="proposalGo">Request Proposal</button>
-      <p class="desk-err" id="proposalErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
-      <div class="desk-done" id="proposalDone"><p>The inquiry has been received. The desk will respond.</p></div>
-    </div>
+    <section class="mg-ask" id="proposal" data-cg-motion="rise" data-cg-enter="92%" aria-labelledby="proposal-title">
+      <h2 id="proposal-title" class="m-text-7">Request Proposal</h2>
+      <p class="mg-ask-lead">Share the GPU type, server count, location and timing. The desk responds with a proposal.</p>
+      <div class="desk-box mg-proposal">
+        <div class="mg-fields">
+          <div class="mg-pair">
+            <div class="mg-field"><label for="proposalName">Name</label><input class="desk-input" id="proposalName" type="text" autocomplete="name" required></div>
+            <div class="mg-field"><label for="proposalEmail">Company email</label><input class="desk-input" id="proposalEmail" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="mg-field"><label for="proposalOwner">Owner Type</label><select class="desk-input" id="proposalOwner" required><option value="">Select</option><option>Family Office</option><option>Investment Fund</option><option>Energy Company</option><option>Data Center Operator</option><option>Other</option></select></div>
+          <div class="mg-field"><label for="proposalHardware">Hardware</label><select class="desk-input" id="proposalHardware" required><option value="">Select</option><option>Deployed</option><option>Purchased, Not Yet Deployed</option><option>New Purchase</option></select></div>
+          <div class="mg-field"><label for="proposalTiming">Timing</label><select class="desk-input" id="proposalTiming" required><option value="">Select</option><option>Within 3 Months</option><option>3 to 6 Months</option><option>Exploring</option></select></div>
+          <div class="mg-field"><label for="proposalDetails">Details</label><textarea class="desk-input" id="proposalDetails" rows="4" placeholder="e.g. 64 H100 servers, Texas"></textarea></div>
+        </div>
+        <input type="checkbox" name="botcheck" id="proposalBot" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="desk-ts" id="proposalTs"></div>
+        <button type="button" class="desk-go" id="proposalGo">Request Proposal</button>
+        <p class="desk-err" id="proposalErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
+        <div class="desk-done" id="proposalDone"><p>The inquiry has been received. The desk will respond.</p></div>
+      </div>
+      <p class="desk-direct">Or email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
+    </section>
   </div>
 </section>
 
@@ -654,7 +675,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
     <p class="eff">Effective Date: December 2026</p>
     <p>This privacy notice is issued by Canyon Compute ("we", "us"). We are the data controller of the personal information described below.</p>
     <h3>Information We Collect</h3>
-    <p>Quote form. The quote form on this website collects the side you select (Buy, Sell, or Colocate), the request details you type, and your company email. The proposal form on the Managed GPU page collects the request details and a company email. Both forms use a third-party bot check.</p>
+    <p>Quote form. The quote form on this website collects the side you select (Buy, Sell, or Colocate), the request details you type, and your company email. The proposal form on the Managed GPU page collects the name, company email, owner type, hardware status, timing and request details. Both forms use a third-party bot check.</p>
     <p>Email. If you email us, we collect the business contact details you choose to send. That may include your name, your email address, and the contents of your message and any attachments.</p>
     <p>Compute transactions. When we source or arrange compute capacity, we may receive business contact details and transaction information from the buyers, sellers, and hosts involved in that transaction.</p>
     <p>Our website does not use analytics cookies or other tracking technologies, and we do not collect information about your visit automatically. Our hosting provider may process your IP address in server logs as necessary to operate and secure the website.</p>
@@ -957,8 +978,15 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   var box=document.getElementById('proposal');if(!box)return;
   var goBtn=document.getElementById('proposalGo');
   var errEl=document.getElementById('proposalErr');
-  var noteEl=document.getElementById('proposalNote');
+  var nameEl=document.getElementById('proposalName');
   var emailEl=document.getElementById('proposalEmail');
+  var ownerEl=document.getElementById('proposalOwner');
+  var hardwareEl=document.getElementById('proposalHardware');
+  var timingEl=document.getElementById('proposalTiming');
+  var detailsEl=document.getElementById('proposalDetails');
+  var owners=['Family Office','Investment Fund','Energy Company','Data Center Operator','Other'];
+  var hardwares=['Deployed','Purchased, Not Yet Deployed','New Purchase'];
+  var timings=['Within 3 Months','3 to 6 Months','Exploring'];
   var freeDomains=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.net','mail.com','email.com','yandex.com','yandex.ru','zoho.com','zohomail.com','fastmail.com','tutanota.com','tuta.com','hushmail.com','mail.ru','bk.ru','inbox.ru','list.ru','qq.com','163.com','126.com','sina.com','rediffmail.com','web.de','naver.com','daum.net','hanmail.net','seznam.cz','wp.pl','o2.pl','interia.pl','rambler.ru','ya.ru','ukr.net'];
   function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Proposal';if(msg.indexOf('desk@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
   var tsId=null;
@@ -978,16 +1006,23 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   }
   function go(){
     if(document.getElementById('proposalBot').checked)return;
-    var note=noteEl.value.trim();
+    var name=nameEl.value.trim();
     var email=emailEl.value.trim();
+    var ownerType=ownerEl.value;
+    var hardware=hardwareEl.value;
+    var timing=timingEl.value;
+    var details=detailsEl.value.trim();
+    if(!name){fail('Name is required.');return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){fail('Please add your company email.');return;}
     var domain=email.slice(email.lastIndexOf('@')+1).toLowerCase();
     if(freeDomains.indexOf(domain)>-1){fail('Please use your company email.');return;}
+    if(owners.indexOf(ownerType)===-1){fail('Owner type is required.');return;}
+    if(hardwares.indexOf(hardware)===-1){fail('Hardware is required.');return;}
+    if(timings.indexOf(timing)===-1){fail('Timing is required.');return;}
     goBtn.disabled=true;goBtn.textContent='Sending…';errEl.style.display='none';
     withToken(function(token){
-      fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({side:'Managed',note:note,email:email,botcheck:false,token:token})}).then(function(r){if(!r.ok)throw new Error('send failed');return r.json();}).then(function(){
-        noteEl.style.display='none';
-        emailEl.style.display='none';
+      fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({side:'Managed',name:name,email:email,ownerType:ownerType,hardware:hardware,timing:timing,details:details,botcheck:false,token:token})}).then(function(r){if(!r.ok)throw new Error('send failed');return r.json();}).then(function(){
+        document.querySelector('#proposal .mg-fields').style.display='none';
         goBtn.style.display='none';
         document.getElementById('proposalTs').style.display='none';
         document.getElementById('proposalDone').style.display='block';
@@ -995,7 +1030,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
     });
   }
   goBtn.addEventListener('click',go);
-  emailEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});
+  [nameEl,emailEl].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});});
 })();
 </script>
 
