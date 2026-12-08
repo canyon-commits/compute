@@ -265,12 +265,12 @@ body { background: #000; color: #fff; }
 .flegal-links { display: flex; gap: 34px; list-style: none; }</style>
 <style data-canyon="pages">[data-view] { display: none; }
 [data-view].active { display: block; }
-#opening .m-btn { border-radius: 999px; }
-.desk-box { border-radius: 16px; }
-.desk-tabs { border-radius: 14px; }
-.desk-tab { border-radius: 10px; }
-.desk-input { border-radius: 10px; }
-.desk-go { border-radius: 16px; }
+#opening .m-btn { border-radius: 0; }
+.desk-box { border-radius: 0; }
+.desk-tabs { border-radius: 0; }
+.desk-tab { border-radius: 0; }
+.desk-input { border-radius: 0; }
+.desk-go { border-radius: 0; }
 /* ===== Round 2: live-site hero animation, centred body, contact scale, burger, centred desk box ===== */
 #opening .opening__line{animation:none}
 #opening .opening__lead,#opening .opening__actions{animation:none}
@@ -456,14 +456,15 @@ header::after{left:var(--space-1);right:var(--space-1)}
 #opening .opening__ground{background-image:radial-gradient(rgba(47,107,255,.45) 1px, transparent 1.1px);background-size:14px 14px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
-<style data-canyon="turnstile">.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
+<style data-canyon="turnstile">#compute .desk-direct a{color:#fff;text-decoration-color:#fff}.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
 <style data-canyon="form-anchor">#form,#proposal{scroll-margin-top:calc(96px + env(safe-area-inset-top))}</style>
 <style data-canyon="managed-page">
 .mg{max-width:920px;margin-left:auto;margin-right:auto}
 .mg-hero .sec-intro{color:#a6a6a6}
 .mg-cta{margin-top:36px}
-#managed .mg-cta .m-btn{border-radius:999px}
+#managed .mg-cta .m-btn{border-radius:0}
 .mg-how,.mg-ask{margin-top:96px}
+.mg-sub{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
 .mg-how h2,.mg-fees-head h2,.mg-ask h2{margin:0}
 .mg-ask-lead{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
 .mg-ask .desk-box{margin-top:32px}
@@ -474,13 +475,13 @@ header::after{left:var(--space-1);right:var(--space-1)}
 select.desk-input{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a6a6a6' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:44px;font-size:16px;-webkit-appearance:none;appearance:none}
 select.desk-input:invalid{color:#868686}
 select.desk-input option{color:#fff}
-.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#1F1F1F;border:1px solid #1F1F1F;border-radius:16px;overflow:hidden}
+.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#1F1F1F;border:1px solid #1F1F1F;border-radius:0;overflow:hidden}
 .mg-grid li{min-width:0;padding:28px 24px 32px;background:#131313}
 .mg-num{display:block;margin-bottom:20px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#a6a6a6}
 .mg-grid h3{margin:0}
 .mg-grid p{margin:14px 0 0;font-size:16px;line-height:1.65;color:#a6a6a6}
-.mg-fees{margin-top:88px;background:#131313;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
-.mg-fees-head{padding:32px 28px 28px}
+.mg-fees{margin-top:32px;background:#131313;border:1px solid rgba(255,255,255,.05);border-radius:0;overflow:hidden}
+.mg-fees-head{margin-top:88px}
 .mg-fees-head p{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
 .mg-fees-split{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.05)}
 .mg-fee{min-width:0;padding:28px}
@@ -580,7 +581,7 @@ select.desk-input option{color:#fff}
     </section>
     <section class="acc" data-cg-motion="rise" data-cg-enter="92%">
       <div class="acc-head" role="button" tabindex="0" aria-expanded="false"><h3 class="m-text-7">Colocation</h3><span class="acc-ic"></span></div>
-      <div class="acc-body"><p>Place your hardware with a host facility through the desk, with power, space, and connectivity contracted directly with the provider.</p></div>
+      <div class="acc-body"><p>Place your hardware with a host facility through the desk, with power, space, and connectivity contracted directly with the provider.</p><p class="acc-cta"><a class="m-btn" href="/managed" data-route="managed"><span class="m-btn__label">Or explore Managed GPU.</span></a></p></div>
     </section>
   </div>
 </section>
@@ -597,6 +598,7 @@ select.desk-input option{color:#fff}
 
     <div class="mg-how">
       <h2 class="m-text-7" data-cg-motion="rise" data-cg-enter="92%">How It Works</h2>
+      <p class="mg-sub" data-cg-motion="rise" data-cg-enter="92%">Deployment, operations, tenants and procurement, handled through the desk.</p>
       <ol class="mg-grid" data-cg-motion="rise" data-cg-enter="92%">
         <li><span class="mg-num">01</span><h3 class="m-text-7">Deployment</h3><p>The desk sources a host facility and secures power, space and connectivity for the hardware.</p></li>
         <li><span class="mg-num">02</span><h3 class="m-text-7">Operations</h3><p>Monitoring, maintenance and cluster operations, managed through operating partners.</p></li>
@@ -605,11 +607,11 @@ select.desk-input option{color:#fff}
       </ol>
     </div>
 
+    <div class="mg-fees-head" data-cg-motion="rise" data-cg-enter="92%">
+      <h2 id="fees-title" class="m-text-7">Fees</h2>
+      <p>Fixed fees. Quoted per deployment.</p>
+    </div>
     <section class="mg-fees" data-cg-motion="rise" data-cg-enter="92%" aria-labelledby="fees-title">
-      <div class="mg-fees-head">
-        <h2 id="fees-title" class="m-text-7">Fees</h2>
-        <p>Fixed fees. Quoted per deployment.</p>
-      </div>
       <div class="mg-fees-split">
         <div class="mg-fee">
           <h3 class="m-text-5">Paid to Providers, in the Owner's Name</h3>
@@ -650,7 +652,7 @@ select.desk-input option{color:#fff}
         <p class="desk-err" id="proposalErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
         <div class="desk-done" id="proposalDone"><p>The inquiry has been received. The desk will respond.</p></div>
       </div>
-      <p class="desk-direct">Or email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
+      <p class="desk-direct"><a href="mailto:desk@canyongm.com">Or contact us directly</a>.</p>
     </section>
   </div>
 </section>
@@ -658,7 +660,7 @@ select.desk-input option{color:#fff}
 
 <section id="contact" data-view="contact" data-cg-section="contact" aria-labelledby="contact-title">
   <p class="page-eye">Contact</p>
-  <p data-h1="1" id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Contact</span> <span class="contact__line contact__line--b">the Desk</span></p>
+  <p data-h1="1" id="contact-title" class="contact__title m-text-2">Get in touch</p>
   <div class="contact-blocks l-grid">
     <div class="cblock">
       <h3 class="m-text-7">Compute Desk</h3>
