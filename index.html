@@ -456,7 +456,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 #opening .opening__ground{background-image:radial-gradient(rgba(47,107,255,.45) 1px, transparent 1.1px);background-size:14px 14px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
-<style data-canyon="turnstile">#compute .desk-direct a{color:#fff;text-decoration-color:#fff}.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
+<style data-canyon="turnstile">#compute .desk-direct a{color:#fff;text-decoration:none}#compute .desk-direct .ext-arrow{display:inline-block;vertical-align:-1px;margin-left:1px}.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
 <style data-canyon="form-anchor">#form,#proposal{scroll-margin-top:calc(96px + env(safe-area-inset-top))}</style>
 <style data-canyon="managed-page">
 .mg{max-width:920px;margin-left:auto;margin-right:auto}
@@ -560,7 +560,7 @@ select.desk-input option{color:#fff}
     <p class="desk-err" id="deskErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
     <div class="desk-done" id="deskDone"><p>The inquiry has been received. The desk will respond.</p></div>
   </div>
-  <p class="desk-direct"><a href="/managed" data-route="managed">Or explore Managed GPU.</a></p>
+  <p class="desk-direct"><a href="/managed" data-route="managed">Or explore Managed GPU <svg class="ext-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 h5.5 V8" stroke="currentColor" stroke-width="1.4"/></svg></a></p>
   </div>
 
   <div class="wtd">
