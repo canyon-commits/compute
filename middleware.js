@@ -3,7 +3,7 @@
 
 const ORIGIN = 'https://compute.canyongm.com';
 const HOME_TITLE = 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates';
-const HOME_DESC = 'Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.';
+const HOME_DESC = 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.';
 
 const PAGES = {
   '/': {
@@ -11,7 +11,7 @@ const PAGES = {
     description: HOME_DESC,
     section: 'opening',
     h1: 'opening-title',
-    ld: '{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.","email":"desk@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}'
+    ld: '{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.","email":"compute@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}'
   },
   '/about': {
     title: 'About | Canyon Compute',
@@ -29,7 +29,7 @@ const PAGES = {
   },
   '/contact': {
     title: 'Contact | Canyon Compute',
-    description: 'Contact the Canyon Compute desk at desk@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.',
+    description: 'Contact the Canyon Compute desk at compute@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.',
     section: 'contact',
     h1: 'contact-title',
     ld: ''
@@ -40,17 +40,10 @@ const PAGES = {
     section: 'privacy',
     h1: 'privacy-title',
     ld: ''
-  },
-  '/disclaimer': {
-    title: 'Disclaimer | Canyon Compute',
-    description: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.',
-    section: 'disclaimer',
-    h1: 'disclaimer-title',
-    ld: ''
   }
 };
 
-const VIEW_IDS = ['opening', 'compute', 'managed', 'contact', 'privacy', 'disclaimer'];
+const VIEW_IDS = ['opening', 'compute', 'managed', 'contact', 'privacy'];
 
 export function renderPage(html, pathname) {
   const page = PAGES[pathname];
@@ -62,7 +55,7 @@ export function renderPage(html, pathname) {
     if (id === page.h1) return block;
     return block.replace('<h1', '<p data-h1="1"').replace('</h1>', '</p>');
   });
-  html = html.replace(/<section id="(opening|compute|managed|contact|privacy|disclaimer)"([^>]*)>/g, function (_, sid, rest) {
+  html = html.replace(/<section id="(opening|compute|managed|contact|privacy)"([^>]*)>/g, function (_, sid, rest) {
     if (!VIEW_IDS.includes(sid)) return _;
     let attrs = rest.replace(/\sclass="([^"]*)"/, function (__, cls) {
       const parts = cls.split(/\s+/).filter(function (x) { return x && x !== 'active'; });
@@ -84,7 +77,7 @@ export function renderPage(html, pathname) {
 }
 
 export const config = {
-  matcher: ['/', '/about', '/managed', '/contact', '/privacy', '/disclaimer']
+  matcher: ['/', '/about', '/managed', '/contact', '/privacy']
 };
 
 export default async function middleware(request) {
