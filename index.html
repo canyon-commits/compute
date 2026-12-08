@@ -497,6 +497,10 @@ select.desk-input option{color:#fff}
 .mg-fees-split{grid-template-columns:1fr 1fr}
 .mg-fee+.mg-fee{border-top:0;border-left:1px solid rgba(255,255,255,.12)}
 }
+#managed .mg-grid{background:#1F1F1F;border-color:rgba(255,255,255,.12)}
+#managed .mg-fees{border-color:rgba(255,255,255,.12)}
+#managed .desk-box{border-color:rgba(255,255,255,.12)}
+#managed .desk-input{border-color:rgba(255,255,255,.12)}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
@@ -520,7 +524,7 @@ select.desk-input option{color:#fff}
 
 <main id="main">
 
-<section id="opening" class="active" data-view="home" data-cg-section="opening" aria-labelledby="opening-title">
+<section id="opening" data-view="home" data-cg-section="opening" aria-labelledby="opening-title" class="active">
   <div class="opening__first">
     <div class="opening__ground" aria-hidden="true"></div>
     <div class="opening__copy">
@@ -541,7 +545,7 @@ select.desk-input option{color:#fff}
   <div class="l-grid">
     <div class="sec-head">
       <p class="page-eye">About</p>
-      <h1 id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Single Desk for GPU&nbsp;Capacity</h1>
+      <p data-h1="1" id="compute-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Single Desk for GPU&nbsp;Capacity</p>
     </div>
     <p class="sec-intro m-text" data-cg-motion="rise" data-cg-enter="92%">Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.</p>
   </div>
@@ -590,7 +594,7 @@ select.desk-input option{color:#fff}
   <div class="mg">
     <div class="mg-hero">
       <p class="page-eye" data-cg-motion="rise" data-cg-enter="92%">Managed GPU</p>
-      <h1 id="managed-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Managed GPU for&nbsp;Owners</h1>
+      <p data-h1="1" id="managed-title" class="m-text-3" data-cg-motion="rise" data-cg-enter="92%">Managed GPU for&nbsp;Owners</p>
       <p class="sec-intro" data-cg-motion="rise" data-cg-enter="92%">Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. Hardware remains in the owner's name.</p>
       <div class="mg-cta" data-cg-motion="rise" data-cg-enter="92%"><a class="m-btn" href="/managed#proposal" data-route="managed"><span class="m-btn__label">Request Proposal</span></a></div>
     </div>
@@ -658,7 +662,7 @@ select.desk-input option{color:#fff}
 
 <section id="contact" data-view="contact" data-cg-section="contact" aria-labelledby="contact-title">
   <p class="page-eye">Contact</p>
-  <h1 id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Contact</span> <span class="contact__line contact__line--b">the Desk</span></h1>
+  <p data-h1="1" id="contact-title" class="contact__title m-text-2"><span class="contact__line contact__line--a">Contact</span> <span class="contact__line contact__line--b">the Desk</span></p>
   <div class="contact-blocks l-grid">
     <div class="cblock">
       <h3 class="m-text-7">Compute Desk</h3>
@@ -669,7 +673,7 @@ select.desk-input option{color:#fff}
 </section>
 
 <section id="privacy" data-view="privacy" data-cg-section="privacy" aria-labelledby="privacy-title">
-  <h1 id="privacy-title" class="m-text-3">Privacy Policy</h1>
+  <p data-h1="1" id="privacy-title" class="m-text-3">Privacy Policy</p>
   <div class="rule"></div>
   <div class="legal">
     <p class="eff">Effective Date: December 2026</p>
@@ -714,7 +718,7 @@ select.desk-input option{color:#fff}
 </section>
 
 <section id="disclaimer" data-view="disclaimer" data-cg-section="disclaimer" aria-labelledby="disclaimer-title">
-  <h1 id="disclaimer-title" class="m-text-3">Disclaimer</h1>
+  <p data-h1="1" id="disclaimer-title" class="m-text-3">Disclaimer</p>
   <div class="rule"></div>
   <div class="legal">
     <p>This website is published by Canyon Compute ("we", "us"). Information on this site is for general information only. Any references to compute capacity, availability, pricing or specifications are indicative and not an offer. Any transaction is subject to definitive written agreements. We make no warranty as to the accuracy or completeness of the information on this site.</p>
