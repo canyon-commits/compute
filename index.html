@@ -719,13 +719,6 @@ select.desk-input option{color:#fff}
   </div>
 </section>
 
-<section id="disclaimer" data-view="disclaimer" data-cg-section="disclaimer" aria-labelledby="disclaimer-title">
-  <p data-h1="1" id="disclaimer-title" class="m-text-3">Disclaimer</p>
-  <div class="rule"></div>
-  <div class="legal">
-    <p>This website is published by Canyon Compute ("we", "us"). Information on this site is for general information only. Any references to compute capacity, availability, pricing or specifications are indicative and not an offer. Any transaction is subject to definitive written agreements. We make no warranty as to the accuracy or completeness of the information on this site.</p>
-  </div>
-</section>
 </main>
 
 <!-- footer: his wordmark, tagline, Firm, Locations, © line, Disclaimer / Privacy policy -->
@@ -751,17 +744,17 @@ select.desk-input option{color:#fff}
     </div>
   </div>
   <div class="footer__solo"><a href="https://www.canyongm.com">Canyon Global</a></div>
-  <div class="footer__legal"><p>© 2026 Canyon Compute. All rights reserved.</p><ul class="flegal-links"><li><a href="/disclaimer" data-route="disclaimer">Disclaimer</a></li><li><a href="/privacy" data-route="privacy">Privacy Policy</a></li></ul></div>
+  <div class="footer__legal"><p>© 2026 Canyon Compute. All rights reserved.</p><ul class="flegal-links"><li><a href="/privacy" data-route="privacy">Privacy Policy</a></li></ul></div>
 </footer>
 
 <script data-canyon="h1-restore">document.querySelectorAll('p[data-h1]').forEach(function(p){var h=document.createElement('h1');h.innerHTML=p.innerHTML;[].forEach.call(p.attributes,function(a){if(a.name!=='data-h1')h.setAttribute(a.name,a.value);});p.parentNode.replaceChild(h,p);});</script>
 <script data-canyon="router">
 /* Pages router: clean-URL routing ported from canyongm.com (pathname first, pushState, popstate; hash kept as legacy fallback) + his header/menu behaviour */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-var views = { home: 'opening', compute: 'compute', managed: 'managed', contact: 'contact', privacy: 'privacy', disclaimer: 'disclaimer' };
-var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'About | Canyon Compute', managed: 'Managed GPU | Canyon Compute', contact: 'Contact | Canyon Compute', privacy: 'Privacy Policy | Canyon Compute', disclaimer: 'Disclaimer | Canyon Compute' };
-var descs = { home: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at compute@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.', disclaimer: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.' };
-var paths = { home: '/', compute: '/about', managed: '/managed', contact: '/contact', privacy: '/privacy', disclaimer: '/disclaimer' };
+var views = { home: 'opening', compute: 'compute', managed: 'managed', contact: 'contact', privacy: 'privacy' };
+var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'About | Canyon Compute', managed: 'Managed GPU | Canyon Compute', contact: 'Contact | Canyon Compute', privacy: 'Privacy Policy | Canyon Compute' };
+var descs = { home: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at compute@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.' };
+var paths = { home: '/', compute: '/about', managed: '/managed', contact: '/contact', privacy: '/privacy' };
 var ORIGIN = 'https://compute.canyongm.com';
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
 var menuTimer = null;
