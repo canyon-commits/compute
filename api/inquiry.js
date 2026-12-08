@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Canyon Compute Desk <desk@canyongm.com>',
+        from: 'Canyon Compute Desk <compute@canyongm.com>',
         to: ['info@canyongm.com', 'francesco@canyongm.com'],
         reply_to: em,
         subject: subject,
