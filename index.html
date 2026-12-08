@@ -480,7 +480,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 select.desk-input{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a6a6a6' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:44px;font-size:16px;-webkit-appearance:none;appearance:none}
 select.desk-input:invalid{color:#868686}
 select.desk-input option{color:#fff}
-.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:0;overflow:hidden}
+.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#1F1F1F;border:1px solid #1F1F1F;border-radius:0;overflow:hidden}
 .mg-grid li{min-width:0;padding:28px 24px 32px;background:#000}
 .mg-num{display:block;margin-bottom:20px;font-size:13px;font-weight:500;letter-spacing:0;color:#a6a6a6}
 .mg-grid h3{margin:0}
@@ -506,13 +506,11 @@ select.desk-input option{color:#fff}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 <style data-canyon="aud-box">
-.aud-box{border:1px solid rgba(255,255,255,.12);margin:56px auto 0;max-width:760px;padding:28px}
+.aud-box{display:grid;grid-template-columns:1fr;gap:1px;background:#1F1F1F;border:1px solid #1F1F1F;margin-top:56px}
+.aud-grp{background:#000;padding:28px}
 .aud-grp h3{font-size:21px;font-weight:500;margin:0}
 .aud-grp p{margin:12px 0 0;font-size:15.5px;line-height:1.65;color:#a6a6a6}
-.aud-grp+.aud-grp{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
-@media(min-width:901px){.aud-box{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:none;padding:0}
-.aud-grp{padding:28px}
-.aud-grp+.aud-grp{margin-top:0;padding-top:28px;border-top:0;border-left:1px solid rgba(255,255,255,.12)}}
+@media(min-width:901px){.aud-box{grid-template-columns:1fr 1fr 1fr}}
 </style></head>
 <body>
 <!-- header and menu -->
