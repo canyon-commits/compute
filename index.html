@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.">
 <meta name="twitter:image" content="https://compute.canyongm.com/og.jpg">
 <script type="application/ld+json" id="ldjson">
-{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.","email":"desk@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.","email":"compute@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}
 </script>
 <title>Canyon Compute | Dedicated GPU Capacity at Fixed Rates</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -560,7 +560,7 @@ select.desk-input option{color:#fff}
     <input type="checkbox" name="botcheck" id="deskBot" style="display:none">
     <div class="desk-ts" id="deskTs"></div>
     <button type="button" class="desk-go" id="deskGo">Request Quote</button>
-    <p class="desk-err" id="deskErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
+    <p class="desk-err" id="deskErr">Something went wrong. Please email <a href="mailto:compute@canyongm.com">compute@canyongm.com</a>.</p>
     <div class="desk-done" id="deskDone"><p>The inquiry has been received. The desk will respond.</p></div>
     <div class="mg-row-link"><a class="mrl-main" href="/managed" data-route="managed">Managed GPU</a><a class="mrl-side" href="/managed" data-route="managed">For owners <svg class="ext-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 h5.5 V8" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
   </div>
@@ -652,7 +652,7 @@ select.desk-input option{color:#fff}
         <input type="checkbox" name="botcheck" id="proposalBot" style="display:none" tabindex="-1" autocomplete="off">
         <div class="desk-ts" id="proposalTs"></div>
         <button type="button" class="desk-go" id="proposalGo">Request Proposal</button>
-        <p class="desk-err" id="proposalErr">Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.</p>
+        <p class="desk-err" id="proposalErr">Something went wrong. Please email <a href="mailto:compute@canyongm.com">compute@canyongm.com</a>.</p>
         <div class="desk-done" id="proposalDone"><p>The inquiry has been received. The desk will respond.</p></div>
       </div>
     </section>
@@ -667,7 +667,7 @@ select.desk-input option{color:#fff}
     <div class="cblock">
       <h3 class="m-text-7">Compute Desk</h3>
       <p class="m-text cblock__sub">For capacity, colocation and managed GPU inquiries.</p>
-      <p class="m-text"><a href="mailto:desk@canyongm.com">desk@canyongm.com</a></p>
+      <p class="m-text"><a href="mailto:compute@canyongm.com">compute@canyongm.com</a></p>
     </div>
   </div>
 </section>
@@ -758,7 +758,7 @@ select.desk-input option{color:#fff}
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 var views = { home: 'opening', compute: 'compute', managed: 'managed', contact: 'contact', privacy: 'privacy', disclaimer: 'disclaimer' };
 var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'About | Canyon Compute', managed: 'Managed GPU | Canyon Compute', contact: 'Contact | Canyon Compute', privacy: 'Privacy Policy | Canyon Compute', disclaimer: 'Disclaimer | Canyon Compute' };
-var descs = { home: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at desk@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.', disclaimer: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.' };
+var descs = { home: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at compute@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.', disclaimer: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.' };
 var paths = { home: '/', compute: '/about', managed: '/managed', contact: '/contact', privacy: '/privacy', disclaimer: '/disclaimer' };
 var ORIGIN = 'https://compute.canyongm.com';
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
@@ -936,7 +936,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false')});t.classList.add('active');t.setAttribute('aria-pressed','true');side=t.getAttribute('data-side');document.getElementById('deskNote').placeholder=(side==='Colocate')?'e.g. 256 H100s, Texas, from March':'e.g. 512 H100s for 12 months';});});
   var goBtn=document.getElementById('deskGo');
   var errEl=document.getElementById('deskErr');
-  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';if(msg.indexOf('desk@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
+  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Quote';if(msg.indexOf('compute@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:compute@canyongm.com">compute@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
   var tsId=null;
   function withToken(cb){
     var tries=0;
@@ -948,7 +948,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
         turnstile.execute(tsId);
         return;
       }
-      if(++tries>25){fail('Something went wrong. Please email desk@canyongm.com.');return;}
+      if(++tries>25){fail('Something went wrong. Please email compute@canyongm.com.');return;}
       setTimeout(wait,200);
     })();
   }
@@ -970,7 +970,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
       document.getElementById('deskEmail').style.display='none';
       goBtn.style.display='none';
       document.getElementById('deskDone').style.display='block';
-    }).catch(function(){fail('Something went wrong. Please email desk@canyongm.com.');});
+    }).catch(function(){fail('Something went wrong. Please email compute@canyongm.com.');});
     }
   }
   goBtn.addEventListener('click',go);
@@ -992,7 +992,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
   var hardwares=['Deployed','Purchased, Not Yet Deployed','New Purchase'];
   var timings=['Within 3 Months','3 to 6 Months','Exploring'];
   var freeDomains=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.net','mail.com','email.com','yandex.com','yandex.ru','zoho.com','zohomail.com','fastmail.com','tutanota.com','tuta.com','hushmail.com','mail.ru','bk.ru','inbox.ru','list.ru','qq.com','163.com','126.com','sina.com','rediffmail.com','web.de','naver.com','daum.net','hanmail.net','seznam.cz','wp.pl','o2.pl','interia.pl','rambler.ru','ya.ru','ukr.net'];
-  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Proposal';if(msg.indexOf('desk@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:desk@canyongm.com">desk@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
+  function fail(msg){goBtn.disabled=false;goBtn.textContent='Request Proposal';if(msg.indexOf('compute@canyongm.com')!==-1){errEl.innerHTML='Something went wrong. Please email <a href="mailto:compute@canyongm.com">compute@canyongm.com</a>.';}else{errEl.textContent=msg;}errEl.style.display='block';if(window.turnstile&&tsId!==null){try{turnstile.reset(tsId);}catch(e){}}}
   var tsId=null;
   function withToken(cb){
     var tries=0;
@@ -1004,7 +1004,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
         turnstile.execute(tsId);
         return;
       }
-      if(++tries>25){fail('Something went wrong. Please email desk@canyongm.com.');return;}
+      if(++tries>25){fail('Something went wrong. Please email compute@canyongm.com.');return;}
       setTimeout(wait,200);
     })();
   }
@@ -1030,7 +1030,7 @@ document.querySelectorAll('.acc-head').forEach(function(hd){function t(){var s=h
         goBtn.style.display='none';
         document.getElementById('proposalTs').style.display='none';
         document.getElementById('proposalDone').style.display='block';
-      }).catch(function(){fail('Something went wrong. Please email desk@canyongm.com.');});
+      }).catch(function(){fail('Something went wrong. Please email compute@canyongm.com.');});
     });
   }
   goBtn.addEventListener('click',go);
