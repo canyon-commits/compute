@@ -16,21 +16,18 @@ export default async function handler(req, res) {
   const em = String(email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return res.status(400).json({ error: 'Valid email required' }); const domain = em.slice(em.lastIndexOf('@') + 1).toLowerCase(); const freeDomains = ['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','mac.com','aol.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.net','mail.com','email.com','yandex.com','yandex.ru','zoho.com','zohomail.com','fastmail.com','tutanota.com','tuta.com','hushmail.com','mail.ru','bk.ru','inbox.ru','list.ru','qq.com','163.com','126.com','sina.com','rediffmail.com','web.de','naver.com','daum.net','hanmail.net','seznam.cz','wp.pl','o2.pl','interia.pl','rambler.ru','ya.ru','ukr.net']; if (freeDomains.includes(domain)) return res.status(400).json({ error: 'Company email required' });
   const n = String(note || '').trim().slice(0, 1000);
-  let subject = 'Compute Desk Inquiry \u2014 ' + (s === 'Colocate' ? 'Colocation' : s + ' GPU Capacity');
-  let text = 'Side: ' + s + '\nEmail: ' + em + '\n\n' + (n || '(no note provided)');
+  let subject, text;
   if (s === 'Managed') {
-    const body = req.body || {};
-    const name = String(body.name || '').trim().slice(0, 200);
-    const ownerType = String(body.ownerType || '').trim();
-    const hardware = String(body.hardware || '').trim();
-    const timing = String(body.timing || '').trim();
-    const details = String(body.details || '').trim().slice(0, 1000);
-    const ownerTypes = ['Family Office', 'Investment Fund', 'Energy Company', 'Data Center Operator', 'Other'];
-    const hardwares = ['Deployed', 'Purchased, Not Yet Deployed', 'New Purchase'];
-    const timings = ['Within 3 Months', '3 to 6 Months', 'Exploring'];
-    if (!name || !ownerTypes.includes(ownerType) || !hardwares.includes(hardware) || !timings.includes(timing)) return res.status(400).json({ error: 'Required fields missing' });
-    subject = 'Compute Desk Inquiry - Managed GPU Proposal';
-    text = 'Side: Managed\nName: ' + name + '\nEmail: ' + em + '\nOwner type: ' + ownerType + '\nHardware: ' + hardware + '\nTiming: ' + timing + '\nDetails: ' + (details || '(none)');
+    const nm = String((req.body || {}).name || '').trim().slice(0, 200);
+    const ot = String((req.body || {}).ownerType || '').trim().slice(0, 100);
+    const hw = String((req.body || {}).hardware || '').trim().slice(0, 100);
+    const tm = String((req.body || {}).timing || '').trim().slice(0, 100);
+    const dt = String((req.body || {}).details || '').trim().slice(0, 2000);
+    subject = 'Compute Desk Inquiry \u2014 Managed GPU';
+    text = 'Side: Managed GPU\nName: ' + nm + '\nEmail: ' + em + '\nOwner Type: ' + ot + '\nHardware: ' + hw + '\nTiming: ' + tm + '\n\n' + (dt || '(no details provided)');
+  } else {
+    subject = 'Compute Desk Inquiry \u2014 ' + (s === 'Colocate' ? 'Colocation' : s + ' GPU Capacity');
+    text = 'Side: ' + s + '\nEmail: ' + em + '\n\n' + (n || '(no note provided)');
   }
   try {
     const r = await fetch('https://api.resend.com/emails', {
