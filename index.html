@@ -7,14 +7,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.">
+<meta name="description" content="Canyon Compute is a single desk that arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://compute.canyongm.com/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Canyon Compute">
 <meta property="og:title" content="Canyon Compute | Dedicated GPU Capacity at Fixed Rates">
-<meta property="og:description" content="Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.">
+<meta property="og:description" content="Canyon Compute is a single desk that arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers.">
 <meta property="og:url" content="https://compute.canyongm.com/">
 <meta property="og:image" content="https://compute.canyongm.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,10 +22,10 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Canyon Compute | Dedicated GPU Capacity at Fixed Rates">
-<meta name="twitter:description" content="Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.">
+<meta name="twitter:description" content="Canyon Compute is a single desk that arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers.">
 <meta name="twitter:image" content="https://compute.canyongm.com/og.jpg">
 <script type="application/ld+json" id="ldjson">
-{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.","email":"desk@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute is a single desk that arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers.","email":"desk@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}
 </script>
 <title>Canyon Compute | Dedicated GPU Capacity at Fixed Rates</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -441,7 +441,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 /* Desktop Compute: hero group (eyebrow, title, lead, inquiry box, desk-direct line) vertically centred within the first screen; the section's title-offset padding is replaced by the centred hero zone */
 @media(min-width:901px){
 #compute{padding-top:0}
-.compute-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.compute-hero{min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
 }
 </style>
 <style data-canyon="compute-placement">
@@ -456,7 +456,10 @@ header::after{left:var(--space-1);right:var(--space-1)}
 #opening .opening__ground{background-image:radial-gradient(rgba(47,107,255,.45) 1px, transparent 1.1px);background-size:14px 14px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, transparent 80px, #000 230px, #000 66%, transparent 100%)}
 </style>
 <style data-canyon="header-fix">header{transition:transform .55s cubic-bezier(.22,1,.36,1),background-color .12s ease}header::after{transition:opacity .12s ease}</style>
-<style data-canyon="turnstile">.mg-row-link{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid rgba(255,255,255,.05);margin-top:24px;padding-top:20px}.mg-row-link a{text-decoration:none}.mrl-main{color:#fff;font-size:17px;font-weight:500}.mrl-side{color:#a6a6a6;font-size:15px}.mrl-side .ext-arrow{display:inline-block;vertical-align:-1px;margin-left:1px}.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
+<style data-canyon="turnstile">
+#cgmenu .index__list{grid-template-columns:minmax(0,1fr)}
+.cc-wordmark{font-weight:600;font-variant:small-caps;letter-spacing:.03em;color:#fff;line-height:1;white-space:nowrap;font-size:21px}
+.cc-wordmark--footer{font-size:25px}.mg-row-link{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid rgba(255,255,255,.05);margin-top:24px;padding-top:20px}.mg-row-link a{text-decoration:none}.mrl-main{color:#fff;font-size:17px;font-weight:500}.mrl-side{color:#a6a6a6;font-size:15px}.mrl-side .ext-arrow{display:inline-block;vertical-align:-1px;margin-left:1px}.desk-ts{margin-top:20px}.desk-ts:empty{margin-top:0}</style>
 <style data-canyon="form-anchor">#form,#proposal{scroll-margin-top:calc(96px + env(safe-area-inset-top))}</style>
 <style data-canyon="managed-page">
 .mg{max-width:920px;margin-left:auto;margin-right:auto}
@@ -487,7 +490,7 @@ select.desk-input option{color:#fff}
 .mg-fee{min-width:0;padding:28px}
 .mg-fee+.mg-fee{border-top:1px solid rgba(255,255,255,.05)}
 .mg-fee h3{margin:0}
-.mg-fee dl{margin:8px 0 0}
+.mg-fee dl{margin:16px 0 0}
 .mg-row{display:grid;gap:6px;padding:16px 0;border-top:1px solid rgba(255,255,255,.05)}
 .mg-row dt{font-size:16px;font-weight:500;color:#fff}
 .mg-row dd{margin:0;font-size:15px;line-height:1.55;color:#a6a6a6}
@@ -505,7 +508,7 @@ select.desk-input option{color:#fff}
 <!-- header and menu -->
 <header>
   <div class="hbar">
-    <a href="/" data-route="home" class="logo"><img src="/canyon-compute-wordmark-white.svg" alt="Canyon Compute"></a>
+    <a href="/" data-route="home" class="logo"><span class="cc-wordmark">Canyon Compute</span></a>
     <button id="burger" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i></i><i></i></button>
   </div>
 </header>
@@ -726,7 +729,7 @@ select.desk-input option{color:#fff}
 <!-- footer: his wordmark, tagline, Firm, Locations, © line, Disclaimer / Privacy policy -->
 <footer id="footer" data-cg-section="footer">
   <div class="fline"></div>
-  <img class="footer-mark" src="/canyon-compute-wordmark-white.svg" alt="Canyon Compute">
+  <span class="cc-wordmark cc-wordmark--footer">Canyon Compute</span>
   <div class="footer__cols l-grid">
     <div class="footer__col">
       <p class="fcol-h">Firm</p>
@@ -755,7 +758,7 @@ select.desk-input option{color:#fff}
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 var views = { home: 'opening', compute: 'compute', managed: 'managed', contact: 'contact', privacy: 'privacy', disclaimer: 'disclaimer' };
 var titles = { home: 'Canyon Compute | Dedicated GPU Capacity at Fixed Rates', compute: 'About | Canyon Compute', managed: 'Managed GPU | Canyon Compute', contact: 'Contact | Canyon Compute', privacy: 'Privacy Policy | Canyon Compute', disclaimer: 'Disclaimer | Canyon Compute' };
-var descs = { home: 'Canyon Compute arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers. Capacity is contracted through a single desk.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at desk@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.', disclaimer: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.' };
+var descs = { home: 'Canyon Compute is a single desk that arranges dedicated GPU capacity at fixed rates between institutional buyers and sellers.', compute: 'Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners through a single desk.', managed: 'Canyon Compute manages GPU clusters for institutional owners, from deployment to tenant contracts. The hardware remains in the owner\'s name.', contact: 'Contact the Canyon Compute desk at desk@canyongm.com for GPU capacity, colocation and managed deployment inquiries from institutional parties.', privacy: 'Privacy Policy for Canyon Compute. The quote form collects request side, details and a company email. The proposal form collects details and a company email.', disclaimer: 'Disclaimer for Canyon Compute. Information on this site is general only. Capacity, pricing and specifications are indicative and are not an offer.' };
 var paths = { home: '/', compute: '/about', managed: '/managed', contact: '/contact', privacy: '/privacy', disclaimer: '/disclaimer' };
 var ORIGIN = 'https://compute.canyongm.com';
 var burger = document.getElementById('burger'), mmenu = document.getElementById('cgmenu');
