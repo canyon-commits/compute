@@ -474,7 +474,7 @@ header::after{left:var(--space-1);right:var(--space-1)}
 select.desk-input{background-color:#0B0B0B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23a6a6a6' stroke-width='1.5' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:44px;font-size:16px;-webkit-appearance:none;appearance:none}
 select.desk-input:invalid{color:#868686}
 select.desk-input option{color:#fff}
-.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#2f2f2f;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
+.mg-grid{display:grid;grid-template-columns:1fr;gap:1px;margin-top:32px;background:#1F1F1F;border:0;border-radius:16px;overflow:hidden}
 .mg-grid li{min-width:0;padding:28px 24px 32px;background:#131313}
 .mg-num{display:block;margin-bottom:20px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#a6a6a6}
 .mg-grid h3{margin:0}
@@ -482,12 +482,12 @@ select.desk-input option{color:#fff}
 .mg-fees{margin-top:88px;background:#131313;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden}
 .mg-fees-head{padding:32px 28px 28px}
 .mg-fees-head p{margin:12px 0 0;max-width:40em;font-size:16px;line-height:1.65;color:#a6a6a6}
-.mg-fees-split{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.12)}
+.mg-fees-split{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.05)}
 .mg-fee{min-width:0;padding:28px}
-.mg-fee+.mg-fee{border-top:1px solid rgba(255,255,255,.12)}
+.mg-fee+.mg-fee{border-top:1px solid rgba(255,255,255,.05)}
 .mg-fee h3{margin:0}
 .mg-fee dl{margin:8px 0 0}
-.mg-row{display:grid;gap:6px;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.mg-row{display:grid;gap:6px;padding:16px 0;border-top:1px solid rgba(255,255,255,.05)}
 .mg-row dt{font-size:16px;font-weight:500;color:#fff}
 .mg-row dd{margin:0;font-size:15px;line-height:1.55;color:#a6a6a6}
 .mg-proposal textarea.desk-input{min-height:128px;resize:vertical;line-height:1.5}
@@ -495,12 +495,8 @@ select.desk-input option{color:#fff}
 @media(min-width:768px){
 .mg-grid{grid-template-columns:1fr 1fr}
 .mg-fees-split{grid-template-columns:1fr 1fr}
-.mg-fee+.mg-fee{border-top:0;border-left:1px solid rgba(255,255,255,.12)}
+.mg-fee+.mg-fee{border-top:0;border-left:1px solid rgba(255,255,255,.05)}
 }
-#managed .mg-grid{background:#1F1F1F;border-color:rgba(255,255,255,.12)}
-#managed .mg-fees{border-color:rgba(255,255,255,.12)}
-#managed .desk-box{border-color:rgba(255,255,255,.12)}
-#managed .desk-input{border-color:rgba(255,255,255,.12)}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
