@@ -1,0 +1,16 @@
+# Canyon Compute
+
+> Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.
+
+Canyon Compute is the GPU capacity desk of Canyon Global. It arranges dedicated GPU capacity at fixed rates, between institutional buyers and sellers. The desk sources dedicated capacity across H100, H200, B200, and B300 systems, for terms from short-term reservations to multi-year contracts. Requests specify GPU type, cluster size, start date, and term. The desk returns a firm quote in GPU-hours, sourced from data centers, neoclouds, and fleet owners. Canyon Compute arranges the transaction; capacity and payment settle directly between the counterparties.
+
+## Pages
+
+- [About](https://compute.canyongm.com/about): The desk, and how it works for buyers, sellers, and colocation.
+- [Managed GPU](https://compute.canyongm.com/managed): Managed GPU for owners — deployment, operations, tenants and procurement, handled through the desk.
+- [Contact](https://compute.canyongm.com/contact): For capacity, colocation and managed GPU inquiries — compute@canyongm.com.
+- [Privacy Policy](https://compute.canyongm.com/privacy)
+
+## Parent
+
+- [Canyon Global](https://canyongm.com): A global technology investor across buyouts, growth equity, and venture.
