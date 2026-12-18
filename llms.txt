@@ -7,8 +7,8 @@ Canyon Compute is the GPU capacity desk of Canyon Global. It arranges dedicated 
 ## Pages
 
 - [About](https://compute.canyongm.com/about): The desk, and how it works for buyers, sellers, and colocation.
-- [Managed GPU](https://compute.canyongm.com/managed): Managed GPU for owners — deployment, operations, tenants and procurement, handled through the desk.
-- [Contact](https://compute.canyongm.com/contact): For capacity, colocation and managed GPU inquiries — compute@canyongm.com.
+- [Managed GPU](https://compute.canyongm.com/managed): Managed GPU for owners: deployment, operations, tenants and procurement, handled through the desk.
+- [Contact](https://compute.canyongm.com/contact): For capacity, colocation and managed GPU inquiries: compute@canyongm.com.
 - [Privacy Policy](https://compute.canyongm.com/privacy)
 
 ## Parent
