@@ -11,6 +11,3 @@ Canyon Compute is the GPU capacity desk of Canyon Global. It arranges dedicated 
 - [Contact](https://compute.canyongm.com/contact): For capacity, colocation and managed GPU inquiries: compute@canyongm.com.
 - [Privacy Policy](https://compute.canyongm.com/privacy)
 
-## Parent
-
-- [Canyon Global](https://canyongm.com): A global technology investor across buyouts, growth equity, and venture.
