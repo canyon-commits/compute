@@ -11,7 +11,7 @@ const PAGES = {
     description: HOME_DESC,
     section: 'opening',
     h1: 'opening-title',
-    ld: '{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.","email":"compute@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"]}'
+    ld: '{"@context":"https://schema.org","@type":"Organization","name":"Canyon Compute","url":"https://compute.canyongm.com/","logo":"https://compute.canyongm.com/favicon.png","description":"Canyon Compute arranges GPU capacity, colocation and managed deployments for institutional buyers, sellers and owners.","email":"compute@canyongm.com","sameAs":["https://www.linkedin.com/showcase/canyoncompute-gpu/"],"parentOrganization":{"@type":"Organization","name":"Canyon Global","url":"https://www.canyongm.com"}}'
   },
   '/about': {
     title: 'About | Canyon Compute',
